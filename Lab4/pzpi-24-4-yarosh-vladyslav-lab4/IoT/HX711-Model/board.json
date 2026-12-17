@@ -1,0 +1,1 @@
+{"parts":{"hx711":{"module":"hx711.wasm","pins":{"DOUT":4,"SCK":5}}}}
