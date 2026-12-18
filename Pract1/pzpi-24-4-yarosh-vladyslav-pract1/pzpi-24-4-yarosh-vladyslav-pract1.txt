@@ -1,0 +1,429 @@
+﻿Харківський національний університет радіоелектроніки
+Факультет комп’ютерних наук
+Кафедра програмної інженерії
+
+
+
+
+
+
+
+
+
+
+ЗВІТ
+до практичного завдання № 1
+з дисципліни «Аналіз та рефакторинґ коду»
+на тему: «Правила оформлення програмного коду мовою Java»
+
+
+
+
+
+
+
+
+
+
+
+
+Виконав                                                             Перевірив
+ст. гр. ПЗПІ-24-4                                                     ст. викладач катедри 
+Ярош Владислав Артемович                                      Сокорчук Ігор Петрович
+
+
+
+
+
+
+
+
+
+
+
+
+Харків 2026
+
+
+
+
+1 ІСТОРІЯ ЗМІН
+
+
+Таблиця 1.1 — Історія змін звіту
+№
+	Дата
+	Версія звіту
+	Опис змін та виправлень
+	1
+	18.12.2026
+	0.1
+	Підготовлено титульний аркуш і сформульовано завдання.
+	
+
+
+
+2 ЗАВДАННЯ
+Підготувати доповідь і презентацію українською мовою на тему «Правила оформлення програмного коду мовою Java». Розглянути організацію пакетів і класів, форматування, іменування, використання коментарів і Javadoc. Проілюструвати кожну рекомендацію фрагментом Java-коду та пояснити, як дотримання правил полегшує читання й супровід програми. Розглянути роль автоматичних перевірок стилю, статичного аналізу та тестування у підтриманні якості коду.
+
+
+
+
+3 ОПИС ВИКОНАНОЇ РОБОТИ
+3.1. Значення єдиного стилю коду
+
+
+Єдиний стиль допомагає учасникам команди швидше читати й перевіряти код одне одного. Наприклад, назва методу findTaskById одразу пояснює, що він шукає завдання за ідентифікатором. Назва find залишає відкритими два питання: що саме шукає метод і за яким критерієм. Однакові відступи та розташування дужок також полегшують читання умов, циклів і вкладених блоків.
+3.2. Організація пакетів і класів
+Для прикладів використано невеликий застосунок для керування завданнями. Клас Task зберігає дані окремого завдання, а клас TaskService виконує операції з ними. Наприклад, пошук завдання за ідентифікатором належить до TaskService, оскільки для цього потрібно переглянути список завдань. Класи можна розмістити в різних пакетах відповідно до їхніх обов’язків.
+
+
+src/
+└── ua/edu/taskmanager/
+    ├── model/
+    │   └── Task.java
+    └── service/
+        └── TaskService.java
+
+
+3.3. Форматування програмного коду
+Для прикладу обрано Google Java Style Guide. За цим стилем кожен вкладений блок має відступ у два пробіли. Відкривальну фігурну дужку ставлять у тому самому рядку, що й оголошення методу або умова. Кожну інструкцію записують в окремому рядку. Рекомендована межа довжини рядка становить 100 символів, з окремими винятками, наприклад для оголошень package та import. У додатку В (В.2 і В.3) наведено метод hasTasks до та після рефакторинґу. У другому варіанті код відформатовано, а умовну конструкцію спрощено зі збереженням поведінки методу.
+
+
+
+
+
+
+3.4. Іменування
+Назви класів записують у стилі UpperCamelCase, наприклад TaskService. Для методів, параметрів і локальних змінних використовують lowerCamelCase: canAddTask, activeTaskCount. Назви констант записують великими літерами з підкресленнями, наприклад MAX_ACTIVE_TASKS [1]. У прикладі В.4 константа пояснює, що число 20 є максимальною кількістю активних завдань.
+3.5. Коментарі
+Коментар доречний, коли потрібно пояснити причину рішення. У прикладі В.5 виклик strip() прибирає пробіли на початку й у кінці назви. Коментар пояснює, навіщо це потрібно: щоб такі пробіли не впливали на пошук дублікатів.
+3.6. Документування коду за допомогою Javadoc
+Javadoc-коментар розміщують перед оголошенням класу або методу. Короткий опис пояснює призначення методу, тег @param описує вхідний параметр, а тег @return — значення, яке метод повертає [2]. У прикладі В.6 задокументовано, за якої умови можна додати нове завдання.
+3.7. Порівняння коду до і після рефакторингу
+У початковій версії метод hasTasks використовує окрему умову if для повернення true та інструкцію return false для решти випадків. Після рефакторинґу метод одразу повертає результат виразу taskCount > 0. За кількості завдань 0 обидві версії повертають false, а за кількості 1 — true.
+
+
+3.8. Інструменти форматування та перевірки стилю
+Інструмент google-java-format автоматично приводить Java-код до Google Java Style [3]. Наприклад, ним можна відформатувати метод hasTasks з підрозділу 3.7. Checkstyle перевіряє код за налаштованими правилами та повідомляє про порушення [4]. Зокрема, він може вказати рядок, у якому назва методу не відповідає прийнятій домовленості.
+3.9. Розроблення на основі тестування
+За підходом TDD спочатку пишуть тест для нової поведінки й переконуються, що він не проходить. Потім додають мінімальну реалізацію, потрібну для проходження тесту, і покращують структуру коду, повторно запускаючи тести [5]. Для методу canAddTask можна використати JUnit 5 [6] і перевірити два граничні значення. Якщо активних завдань 19, метод має повернути true, а якщо їх 20 — false.
+3.10. Автоматизація перевірок якості коду
+Локальний Git-хук pre-commit може запускати перевірку стилю перед створенням коміту [7]. У процесі безперервної інтеграції (CI) перевірку стилю та модульні тести можна запускати автоматично для кожного запиту на злиття. Для статичного аналізу можна додати SonarQube, який допомагає виявляти потенційні дефекти та проблеми супроводжуваності коду [8].
+
+
+
+
+
+
+
+
+4 ВИСНОВКИ
+Під час виконання практичної роботи розглянуто правила оформлення програмного коду мовою Java за Google Java Style Guide. На прикладі застосунку для керування завданнями показано, як організувати пакети й класи, давати зрозумілі назви методам і змінним та документувати поведінку методів за допомогою Javadoc. Порівняння двох варіантів методу hasTasks показало, що форматування полегшує читання коду, зберігаючи його поведінку. Також розглянуто, як форматери, перевірки стилю та модульні тести допомагають команді підтримувати якість коду.
+
+
+5 ВИКОРИСТАНІ ДЖЕРЕЛА
+1. Google Java Style Guide. URL: https://checkstyle.org/styleguides/google-java-style-20260409/javaguide.html (дата звернення: 18.12.2026).
+2. Oracle. Documentation Comment Specification for the Standard Doclet (JDK 17). URL: https://docs.oracle.com/en/java/javase/17/docs/specs/javadoc/doc-comment-spec.html (дата звернення: 18.12.2026).
+3. google-java-format. Android Open Source Project. URL: https://android.googlesource.com/platform/external/google-java-format/+/refs/heads/main/README.md (дата звернення: 18.12.2026).
+4. Checkstyle. URL: https://checkstyle.org/ (дата звернення: 18.12.2026).
+5. Fowler M. Test Driven Development. 11.12.2023. URL: https://martinfowler.com/bliki/TestDrivenDevelopment.html (дата звернення: 18.12.2026).
+6. JUnit 5 User Guide. Version 5.13.4. URL: https://docs.junit.org/5.13.4/user-guide/ (дата звернення: 18.12.2026).
+7. Git. githooks Documentation. URL: https://git-scm.com/docs/githooks (дата звернення: 18.12.2026).
+8. SonarSource. Project analysis setup. SonarQube Server Documentation. URL: https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/overview (дата звернення: 18.12.2026).
+
+
+
+
+ДОДАТОК А
+Відеозапис
+Відеозапис доповіді: https://youtu.be/PXirV_2z_io
+Хронологічний опис відеозапису:
+00:00 – Слайд 1. Правила оформлення програмного коду мовою Java.
+00:18 – Слайд 2. Значення єдиного стилю коду для команди розробників.
+01:07 – Слайд 3. Структура коду: організація пакетів і класів.
+01:50 – Слайд 4. Форматування коду: відступи, дужки та довжина рядка.
+03:05 – Слайд 5. Іменування класів, методів, змінних і констант.
+04:25 – Слайд 6. Коментарі: пояснення причини програмного рішення.
+05:05 – Слайд 7. Документування коду за допомогою Javadoc.
+06:15 – Слайд 8. Перевірка стилю та автоматизація: google-java-format, Checkstyle, Git-хуки, CI та SonarQube.
+07:55 – Слайд 9. Розроблення на основі тестування: цикл TDD і приклад із JUnit.
+09:20 – Слайд 10. Метод hasTasks до і після форматування.
+10:30 – Слайд 11. Висновки.
+11:10 – Слайд 12. Використані джерела.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ДОДАТОК Б
+Слайди презентації
+Рисунок Б.1 – Слайд 1. Правила оформлення програмного коду мовою Java.
+  
+
+Рисунок Б.2 – Слайд 2. Значення єдиного стилю коду для команди розробників.
+  
+
+
+
+
+
+
+
+
+
+Рисунок Б.3 – Слайд 3. Структура коду: організація пакетів і класів.
+  
+
+Рисунок Б.4 – Слайд 4. Форматування коду: відступи, дужки та довжина рядка.
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Рисунок Б.5 – Слайд 5. Іменування класів, методів, змінних і констант.
+  
+
+Рисунок Б.6 – Слайд 6.Коментарі: пояснення причини програмного рішення.
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Рисунок Б.7 – Слайд 7. Документування коду за допомогою Javadoc.
+  
+
+Рисунок Б.8 – Слайд 8. Перевірка стилю та автоматизація: google-java-format, Checkstyle, Git-хуки, CI та SonarQube.
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Рисунок Б.9 – Слайд 9. Розроблення на основі тестування: цикл TDD і приклад із JUnit.
+  
+
+Рисунок Б.10 – Слайд 10. Метод hasTasks до і після форматування.
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Рисунок Б.11 – Слайд 11. Висновки.
+  
+
+Рисунок Б.12 – Слайд 12. Використані джерела
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ДОДАТОК В
+Програмний код
+В.1 ЕТАЛОННИЙ ПРИКЛАД ОФОРМЛЕННЯ
+GitHub репозиторій: https://github.com/NureYaroshVladyslav/ark-pzpi-24-4-yarosh-vladyslav/blob/main/Pract1/pzpi-24-4-yarosh-vladyslav-pract1/CodeExamplesCodeConventions.java#L12-L28
+ 1  public static final class Task {
+ 2    private final long id;
+ 3    private final String title;
+ 4
+ 5    public Task(long id, String title) {
+ 6      this.id = id;
+ 7      this.title = title;
+ 8    }
+ 9
+10    public long getId() {
+11      return id;
+12    }
+13
+14    public String getTitle() {
+15      return title;
+16    }
+17  }
+
+
+В.2 ПРИКЛАД ПРОГРАМНОГО КОДУ ДО РЕФАКТОРИНҐУ
+GitHub репозиторій: https://github.com/NureYaroshVladyslav/ark-pzpi-24-4-yarosh-vladyslav/blob/main/Pract1/pzpi-24-4-yarosh-vladyslav-pract1/CodeExamplesCodeConventions.java#L32-L35
+ 1  boolean hasTasks(int taskCount){
+ 2    if(taskCount>0){return true;}
+ 3    return false;
+ 4  }
+
+
+В.3 ПРИКЛАД ПРОГРАМНОГО КОДУ ПІСЛЯ РЕФАКТОРИНҐУ
+GitHub репозиторій: https://github.com/NureYaroshVladyslav/ark-pzpi-24-4-yarosh-vladyslav/blob/main/Pract1/pzpi-24-4-yarosh-vladyslav-pract1/CodeExamplesCodeConventions.java#L44-L46
+ 1  boolean hasTasks(int taskCount) {
+ 2    return taskCount > 0;
+ 3  }
+
+
+В.4 ІМЕНУВАННЯ МЕТОДУ, ПАРАМЕТРА ТА КОНСТАНТИ
+GitHub репозиторій: https://github.com/NureYaroshVladyslav/ark-pzpi-24-4-yarosh-vladyslav/blob/main/Pract1/pzpi-24-4-yarosh-vladyslav-pract1/CodeExamplesCodeConventions.java#L40-L57
+ 1  private static final int MAX_ACTIVE_TASKS = 20;
+ 2
+ 3  public boolean canAddTask(int activeTaskCount) {
+ 4    return activeTaskCount < MAX_ACTIVE_TASKS;
+ 5  }
+
+
+В.5 КОМЕНТАР, ЩО ПОЯСНЮЄ ПРИЧИНУ РІШЕННЯ
+GitHub репозиторій: https://github.com/NureYaroshVladyslav/ark-pzpi-24-4-yarosh-vladyslav/blob/main/Pract1/pzpi-24-4-yarosh-vladyslav-pract1/CodeExamplesCodeConventions.java#L91-L95
+ 1  private String normalizeTitle(String title) {
+ 2    Objects.requireNonNull(title, "Потрібно вказати назву завдання.");
+ 3    // Пробіли по краях назви не мають впливати на пошук дублікатів.
+ 4    return title.strip();
+ 5  }
+
+
+В.6 ДОКУМЕНТУВАННЯ МЕТОДУ ЗА ДОПОМОГОЮ JAVADOC
+GitHub репозиторій: https://github.com/NureYaroshVladyslav/ark-pzpi-24-4-yarosh-vladyslav/blob/main/Pract1/pzpi-24-4-yarosh-vladyslav-pract1/CodeExamplesCodeConventions.java#L49-L57
+ 1  /**
+ 2   * Перевіряє, чи можна додати нове активне завдання.
+ 3   *
+ 4   * @param activeTaskCount поточна кількість активних завдань
+ 5   * @return {@code true}, якщо ліміт ще не досягнуто
+ 6   */
+ 7  public boolean canAddTask(int activeTaskCount) {
+ 8    return activeTaskCount < MAX_ACTIVE_TASKS;
+ 9  }
+
+
+В.7 ПОШУК ЗАВДАННЯ ЗА ІДЕНТИФІКАТОРОМ
+GitHub репозиторій: https://github.com/NureYaroshVladyslav/ark-pzpi-24-4-yarosh-vladyslav/blob/main/Pract1/pzpi-24-4-yarosh-vladyslav-pract1/CodeExamplesCodeConventions.java#L60-L64
+ 1  Optional<Task> findTaskById(long taskId) {
+ 2    return tasks.stream()
+ 3        .filter(task -> task.getId() == taskId)
+ 4        .findFirst();
+ 5  }
+
+
+В.8 ПЕРЕВІРКА ГРАНИЧНИХ ЗНАЧЕНЬ ЗАВДЯКИ JUNIT 5
+GitHub репозиторій: https://github.com/NureYaroshVladyslav/ark-pzpi-24-4-yarosh-vladyslav/blob/main/Pract1/pzpi-24-4-yarosh-vladyslav-pract1/CodeExamplesCodeConventions.java#L133-L138
+ 1  @Test
+ 2  void canAddTaskRejectsCountAtTheLimit() {
+ 3    assertTrue(service.canAddTask(19));
+ 4    assertFalse(service.canAddTask(20));
+ 5    assertFalse(service.canAddTask(21));
+ 6  }
+
+
+В.9 ІМПОРТИ КЛАСІВ СТАНДАРТНОЇ БІБЛІОТЕКИ
+GitHub репозиторій: https://github.com/NureYaroshVladyslav/ark-pzpi-24-4-yarosh-vladyslav/blob/main/Pract1/pzpi-24-4-yarosh-vladyslav-pract1/CodeExamplesCodeConventions.java#L2-L5
+ 1  import java.util.ArrayList;
+ 2  import java.util.List;
+ 3  import java.util.Objects;
+ 4  import java.util.Optional;
+
+
+В.10 НАЛАШТУВАННЯ ПЕРЕВІРКИ ІМЕН МЕТОДІВ У CHECKSTYLE
+GitHub репозиторій: https://github.com/NureYaroshVladyslav/ark-pzpi-24-4-yarosh-vladyslav/blob/main/Pract1/pzpi-24-4-yarosh-vladyslav-pract1/CodeExamplesCodeConventions.java#L195-L202
+ 1  <?xml version="1.0" encoding="UTF-8"?>
+ 2  <!DOCTYPE module PUBLIC "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+ 3      "https://checkstyle.org/dtds/configuration_1_3.dtd">
+ 4  <module name="Checker">
+ 5    <module name="TreeWalker">
+ 6      <module name="MethodName"/>
+ 7    </module>
+ 8  </module>
