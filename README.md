@@ -6,7 +6,7 @@
 
 Правила оформлення програмного коду мовою Java
 
-[Тема доповіді ПЗ2]
+Методи рефакторинґу коду програмного забезпечення: Replace Data Value with Object, Separate Domain from Presentation, Replace Type Code with State/Strategy
 
 Програмна система для моніторингу здорового харчування
 
