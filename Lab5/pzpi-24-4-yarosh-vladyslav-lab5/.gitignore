@@ -1,0 +1,14 @@
+
+# Local secrets and generated data
+.env
+.env.*
+!.env.example
+*.key
+*.dump
+*.backup
+.DS_Store
+__pycache__/
+.venv/
+node_modules/
+dist/
+build/

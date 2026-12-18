@@ -1,0 +1,21 @@
+.sn-history-tabs { display: flex; gap: 8px; padding: 5px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.sn-history-tabs button { flex: 1; min-height: 42px; display: flex; align-items: center; justify-content: center; gap: 8px; background: transparent; color: var(--muted); border: 1px solid transparent; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer; }
+.sn-history-tabs button[aria-pressed="true"] { background: var(--primary-soft); color: var(--primary-dark); border-color: color-mix(in srgb, var(--primary) 30%, transparent); }
+.sn-history-tabs button:focus-visible, .sn-archive-filters button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.sn-archive-stat { min-width: 0; }
+.sn-archive-stat div:nth-child(2) span, .sn-archive-stat div:nth-child(2) small { font-size: 12px; }
+.sn-archive-stat div:nth-child(2) strong { font-size: 24px; }
+.sn-archive-muted { color: var(--muted); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.sn-archive-esp { color: var(--primary-dark); font-size: 12px; font-weight: 600; }
+.dark .sn-archive-esp, .dark .sn-history-tabs button[aria-pressed="true"] { color: #6ee7b7; }
+.sn-archive-list { list-style: none; margin: 0; padding: 0; }
+.sn-archive-row { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.sn-archive-row:last-child { border-bottom: 0; }
+.sn-archive-details { display: grid; gap: 4px; flex: 1; min-width: 0; }
+.sn-archive-details strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+.sn-archive-time { text-align: right; max-width: 40%; }
+.sn-archive-note, .sn-archive-more { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sn-archive-note { color: var(--muted); font-size: 12px; line-height: 1.6; align-items: flex-start; }
+.sn-archive-note > span:last-child { flex: 1; }
+.sn-archive-more { padding-top: 16px; border-top: 1px solid var(--line); }
+@media (max-width: 520px) { .sn-archive-row { flex-wrap: wrap; } .sn-archive-time { max-width: none; text-align: left; width: 100%; padding-left: 56px; } .sn-history-tabs button { font-size: 12px; } }

@@ -1,0 +1,21 @@
+Third-party components in SmartNutrition IoT
+
+Project: Espressif ESP-EMU
+Version: 1.5.0
+Upstream license: Apache-2.0
+
+Components:
+- pushbutton.wasm
+- ssd1306.wasm
+
+Both files match the official release by SHA-256.
+They are included without modifications.
+
+Source:
+https://github.com/espressif/esp-emulator/tree/v1.5.0
+
+Release:
+https://github.com/espressif/esp-emulator/releases/tag/v1.5.0
+
+License:
+licenses/ESP-EMU-LICENSE.txt

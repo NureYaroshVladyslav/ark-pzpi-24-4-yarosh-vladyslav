@@ -1,0 +1,23 @@
+# Gradle and generated files
+.gradle/
+.kotlin/
+**/build/
+.cxx/
+.externalNativeBuild/
+*.apk
+*.aab
+
+# IDE and local SDK settings
+.idea/
+*.iml
+local.properties
+.DS_Store
+
+# Local secrets and signing files
+.env*
+!.env.example
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.log

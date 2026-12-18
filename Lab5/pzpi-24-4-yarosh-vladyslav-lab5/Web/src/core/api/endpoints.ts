@@ -1,0 +1,1 @@
+export const ENDPOINTS = { products: '/api/products', diary: '/api/diary', diaryEntries: '/api/diary/entries', analytics: '/api/analytics', recipes: '/api/recipes', export: '/api/export', settings: '/api/settings', advisorChat: '/api/advisor/chat', advisorContext: '/api/advisor/context' } as const;

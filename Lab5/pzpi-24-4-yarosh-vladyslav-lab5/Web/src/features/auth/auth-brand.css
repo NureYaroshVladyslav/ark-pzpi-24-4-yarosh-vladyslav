@@ -1,0 +1,79 @@
+/* Login and registration: isolated from the shared page and form styles. */
+.auth-shell.auth-redesign {
+  --auth-accent: #047857;
+  --auth-button-text: #fff;
+  background: radial-gradient(ellipse at 50% 0%, #e4f8f0 0%, transparent 48%), var(--surface);
+  position: relative;
+  padding: 32px 24px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color-scheme: light;
+}
+.auth-shell.auth-redesign.dark {
+  --bg: #111827;
+  --surface: #111827;
+  --surface-2: #17212f;
+  --text: #f3f4f6;
+  --muted: #a8b3c2;
+  --line: #354151;
+  --primary: #34d399;
+  --primary-soft: #173f38;
+  --auth-accent: #34d399;
+  --auth-button-text: #10271f;
+  background: radial-gradient(ellipse at 50% 0%, #173c35 0%, transparent 48%), var(--bg);
+  color-scheme: dark;
+}
+.auth-redesign .auth-redesign-card {
+  width: 100%; max-width: 460px; padding: 32px 38px;
+  border: 1px solid var(--line); border-radius: 28px;
+  background: var(--surface-2); box-shadow: 0 18px 60px rgba(17,24,39,.08);
+}
+.auth-redesign.dark .auth-redesign-card { box-shadow: 0 18px 60px rgba(0,0,0,.22); }
+.auth-redesign .auth-identity { text-align: center; margin-bottom: 28px; }
+.auth-redesign .auth-logo { display: block; margin: 0 auto 13px; border-radius: 23px; object-fit: cover; }
+.auth-redesign .auth-wordmark { font-size: 23px; font-weight: 800; letter-spacing: -.7px; }
+.auth-redesign .auth-identity p { font-size: 12px; color: var(--muted); margin: 5px 0 0; }
+.auth-redesign .auth-redesign-card h1 { font-size: 24px; letter-spacing: -.6px; line-height: 1.25; margin: 0 0 6px; }
+.auth-redesign .auth-description { font-size: 13px; margin-bottom: 22px; }
+.auth-redesign .auth-form { gap: 14px; }
+.auth-redesign .auth-input-group { display: grid; gap: 6px; min-width: 0; }
+.auth-redesign .auth-input-group label { font-size: 12px; font-weight: 700; color: var(--muted); }
+.auth-redesign .auth-input-wrap {
+  min-height: 49px; display: flex; align-items: center; gap: 10px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 13px; background: var(--surface); color: var(--muted);
+}
+.auth-redesign .auth-input-wrap:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb,var(--primary) 13%,transparent); }
+.auth-redesign .auth-input-wrap input { width: 100%; min-width: 0; height: 46px; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 14px; padding: 0; }
+.auth-redesign .auth-password-toggle { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); }
+.auth-redesign .auth-password-toggle:hover { color: var(--auth-accent); }
+.auth-redesign .auth-password-toggle:disabled { cursor: not-allowed; opacity: .55; }
+.auth-redesign button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.auth-redesign .auth-form .btn-primary { min-height: 49px; margin-top: 5px; background: var(--auth-accent); color: var(--auth-button-text); box-shadow: none; }
+.auth-redesign .auth-switch { flex-direction: column; gap: 9px; margin-top: 21px; }
+.auth-redesign .auth-switch .text-btn { color: var(--auth-accent); font-size: 13px; padding: 5px; }
+.auth-redesign .auth-hint { margin: -4px 0 0; font-size: 11px; color: var(--muted); }
+.auth-redesign .auth-notice { color: var(--auth-accent); margin: 0 0 16px; }
+.auth-redesign .error-box { line-height: 1.5; }
+.auth-redesign.dark .error-box { background: #49242b; color: #fecaca; }
+/* Only the brand image in the navigation is changed; account avatar is untouched. */
+.sidebar .sidebar-brand-logo { display: block; width: 42px; height: 42px; flex: none; border-radius: 12px; object-fit: cover; }
+.sidebar .brand { padding: 8px 10px 24px; }
+.sidebar .brand > div { min-width: 0; }
+@media (max-width: 480px) {
+  .auth-shell.auth-redesign { padding: 28px 20px; background: var(--surface-2); }
+  .auth-shell.auth-redesign.dark { background: var(--bg); }
+  .auth-redesign .auth-redesign-card { padding: 12px 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+  .auth-redesign .auth-logo { width: 82px; height: 82px; border-radius: 20px; }
+  .auth-redesign .auth-input-wrap input { font-size: 16px; }
+}
+
+/* Keep browser autofill visually consistent without disabling password managers. */
+.auth-redesign .auth-input-wrap input:-webkit-autofill,
+.auth-redesign .auth-input-wrap input:-webkit-autofill:hover,
+.auth-redesign .auth-input-wrap input:-webkit-autofill:focus,
+.auth-redesign .auth-input-wrap input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px var(--surface) inset;
+  box-shadow: 0 0 0 1000px var(--surface) inset;
+  -webkit-text-fill-color: var(--text);
+  caret-color: var(--text);
+}

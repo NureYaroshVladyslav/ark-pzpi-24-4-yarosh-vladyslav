@@ -1,0 +1,1 @@
+export function Progress({value,color='green'}:{value:number;color?:string}){return <div className="progress"><div className={`progress-fill ${color}`} style={{width:`${Math.max(0,Math.min(value,100))}%`}} /></div>;}

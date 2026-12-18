@@ -1,0 +1,17 @@
+{
+  "parts": {
+    "hx711": {
+      "module": "hx711.wasm",
+      "pins": {"DOUT": 4, "SCK": 5}
+    },
+    "tare": {
+      "module": "pushbutton.wasm",
+      "pins": {"A": 6}
+    },
+    "oled": {
+      "module": "ssd1306.wasm",
+      "pins": {"SDA": 7, "SCL": 10},
+      "addr": 60
+    }
+  }
+}
