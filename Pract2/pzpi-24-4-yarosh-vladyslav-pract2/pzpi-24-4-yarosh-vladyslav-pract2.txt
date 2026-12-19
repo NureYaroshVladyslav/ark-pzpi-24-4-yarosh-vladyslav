@@ -1,0 +1,447 @@
+﻿Харківський національний університет радіоелектроніки
+Факультет комп’ютерних наук
+Кафедра програмної інженерії
+
+
+
+
+
+
+
+
+
+
+ЗВІТ
+до практичного завдання № 2
+з дисципліни «Аналіз та рефакторинг коду»
+на тему: «Методи рефакторингу»
+
+
+
+
+
+
+
+
+
+
+
+
+Виконав                                                             Перевірив
+ст. гр. ПЗПІ-24-4                                                     ст. викладач кафедри 
+Ярош Владислав Артемович                                      Сокорчук Ігор Петрович
+
+
+
+
+
+
+
+
+
+
+
+
+Харків 2026
+
+
+
+
+1 ІСТОРІЯ ЗМІН
+
+
+Таблиця 1.1 — Історія змін звіту
+№
+	Дата
+	Версія звіту
+	Опис змін та виправлень
+	1
+	19.12.2026
+	0.1
+	Оформлено титульний аркуш звіту.
+	2
+	19.12.2026
+	0.2
+	Підготовлено приклади до й після рефакторингу та виконано перевірки.
+	3
+	19.12.2026
+	0.3
+	Оформлено висновки, джерела та додатки зі слайдами й кодом.
+	
+
+
+
+2 ЗАВДАННЯ
+Розглянути три методи рефакторинґу програмного коду — Replace Data Value with Object, Separate Domain from Presentation та Replace Type Code with State/Strategy. Застосувати кожен метод до фрагмента власного коду, навести його версії до й після рефакторинґу та перевірити, чи збереглася поведінка програми. Для виконання завдання використав код вебчастини SmartNutrition, написаний мовою TypeScript. Розглянути роботу з календарними датами, обчислення періоду експорту та формування даних у форматах CSV і JSON.
+
+
+
+
+
+
+3 ОПИС ВИКОНАНОЇ РОБОТИ
+3.1. Replace Data Value with Object
+
+
+У модулі dates.ts календарна дата передавалася як рядок у форматі YYYY-MM-DD. Функції addDays, formatDate і weekDates окремо розбирали цей рядок на рік, місяць і день. Такий розбір повторювався в кількох місцях. Метод Replace Data Value with Object дає змогу об’єднати складові дати та операції над нею в одному об’єкті [1, 2]. Після рефакторинґу ці операції виконує клас LocalCalendarDate. Він зберігає рік, місяць і день, додає дні, форматує дату та визначає день тижня. Для коду, який викликає ці функції, формат вхідних і вихідних даних збережено. Наприклад, якщо від 2026-03-01 відняти один день, обидві версії повертають 2026-02-28. Фрагменти коду до та після рефакторинґу наведено в додатку В, у пунктах В.1 і В.2.
+3.2. Separate Domain from Presentation
+
+
+До рефакторинґу компонент ExportPage.tsx відображав налаштування експорту й обчислював початкову дату періоду. Кінцеву дату для запиту визначали окремо під час виклику репозиторію. Метод Separate Domain from Presentation дає змогу винести це правило з компонента React і перевіряти його окремо від інтерфейсу [1, 3]. Після рефакторинґу обидві межі обчислює функція getExportPeriod. Компонент використовує її результат для відображення періоду та завантаження файлу. Наприклад, для семиденного періоду з кінцевою датою 2026-12-19 функція повертає межі від 2026-12-13 до 2026-12-19 включно. Для варіанта «Увесь час» обидві межі дорівнюють null. Фрагменти коду до та після рефакторинґу наведено в додатку В, у пунктах В.3 і В.4.
+3.3. Replace Type Code with State/Strategy
+
+
+У модулі export.utils.ts функція makeExport перевіряла значення параметра format і залежно від нього формувала текст CSV або JSON. Обидва алгоритми були записані в одній функції. Для цього прикладу обрано варіант Strategy, який дає змогу винести кожен алгоритм в окрему функцію зі спільним типом [1, 4]. Після рефакторинґу функція serializeCsv формує рядки таблиці, а serializeJson створює JSON із записами щоденника, каталогом продуктів і часом експорту. Таблиця exportStrategies пов’язує кожен формат із відповідною функцією. makeExport вибирає стратегію за значенням format і передає їй дані. Цей приклад стосується допоміжної утиліти вебчастини. Поточний екран експорту завантажує готові файли через SmartNutrition API. Код до та після рефакторинґу наведено в додатку В, у пунктах В.5 і В.6.
+3.4. Перевірка збереження поведінки
+
+
+У Node.js виконано 14 автоматизованих перевірок. Шість із них стосувалися календарних дат, чотири — обчислення періоду експорту, ще чотири — формування CSV та JSON із записами й без них. Для порівняння JSON час експорту зафіксував. У всіх перевірених сценаріях результати до й після рефакторинґу збіглися.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+4 ВИСНОВКИ
+У практичній роботі застосовано три методи рефакторинґу до TypeScript-коду вебчастини SmartNutrition. Клас LocalCalendarDate об’єднав операції з календарною датою та усунув повторний розбір рядка в кількох функціях. Функція getExportPeriod відокремила обчислення меж періоду від компонента React, а стратегії serializeCsv і serializeJson винесли формування двох форматів в окремі функції. У всіх 14 перевірених сценаріях поведінка фрагментів збереглася. Після змін календарні операції давали ті самі результати, межі періодів збігалися, а вміст CSV і JSON залишився однаковим за тих самих вхідних даних.
+
+
+
+
+
+
+5 ВИКОРИСТАНІ ДЖЕРЕЛА
+1. Fowler M. Refactoring: Improving the Design of Existing Code. Addison-Wesley Professional, 1999. 464 p. (дата звернення: 18.12.2026).
+2. Fowler M. Replace Primitive with Object. Refactoring Catalog. URL: https://refactoring.com/catalog/replacePrimitiveWithObject.html (дата звернення: 19.12.2026).
+3. Fowler M. Presentation Domain Separation. 09.10.2003. URL: https://martinfowler.com/bliki/PresentationDomainSeparation.html (дата звернення: 19.12.2026).
+4. Fowler M. Catalog of Refactorings. URL: https://refactoring.com/catalog/ (дата звернення: 19.12.2026).
+
+
+
+
+
+
+
+
+
+
+
+
+ДОДАТОК А
+Відеозапис
+Відеозапис доповіді: https://youtu.be/-YsoAisxArk
+Хронологічний опис відеозапису: 
+00:00 – Слайд 1. Методи рефакторингу коду програмного забезпечення.
+00:28 – Слайд 2. Що змінює рефакторинг.
+01:18 – Слайд 3. Replace Data Value with Object.
+02:29 – Слайд 4. Робота з датою до і після.
+03:38 – Слайд 5. Separate Domain from Presentation.
+04:40 – Слайд 6. Період експорту до і після.
+05:31 – Слайд 7. Replace Type Code with State/Strategy.
+06:36 – Слайд 8. Вибір формату до і після.
+07:43 – Слайд 9. Перевірка збереження поведінки.
+08:36 – Слайд 10. Коли ці методи доречні.
+09:51 – Слайд 11. Висновки.
+10:35 – Слайд 12. Використані джерела.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ДОДАТОК Б
+Слайди презентації
+Рисунок Б.1 — Методи рефакторинґу коду програмного забезпечення
+  
+
+Рисунок Б.2 — Що змінює рефакторинґ
+  
+
+
+
+
+
+
+
+Рисунок Б.3 — Replace Data Value with Object
+  
+
+Рисунок Б.4 — Робота з датою до і після
+  
+
+
+
+
+
+
+
+
+
+Рисунок Б.5 — Separate Domain from Presentation
+  
+
+Рисунок Б.6 — Період експорту до і після
+  
+
+
+
+
+
+
+
+
+
+Рисунок Б.7 — Replace Type Code with State/Strategy 
+  
+
+Рисунок Б.8 — Вибір формату до і після
+  
+
+
+
+
+
+
+
+
+
+
+
+Рисунок Б.9 — Перевірка збереження поведінки 
+  
+
+Рисунок Б.10 — Коли ці методи доречні
+  
+
+
+
+
+
+
+
+
+
+
+
+Рисунок Б.11 — Висновки
+  
+
+Рисунок Б.12 — Використані джерела
+  
+
+
+
+
+
+
+
+
+
+
+
+ДОДАТОК В
+Програмний код
+В.1 РОБОТА З КАЛЕНДАРНОЮ ДАТОЮ ДО РЕФАКТОРИНҐУ
+GitHub репозиторій: https://github.com/NureYaroshVladyslav/ark-pzpi-24-4-yarosh-vladyslav/blob/main/Pract2/pzpi-24-4-yarosh-vladyslav-pract2/code-examples-refactoring-methods.ts#L26-L47 
+1  export function addDaysBefore( 
+2    iso: string, count: number, 
+3  ): string { 
+4    const [y, m, d] = iso.split('-').map(Number); 
+5    const dt = new Date(y, m - 1, d + count); 
+6    return todayISO(dt); 
+7  } 
+8 
+9  export function formatDateBefore( 
+10    iso: string, 
+11    options: Intl.DateTimeFormatOptions = { 
+12      day: 'numeric', month: 'long', year: 'numeric', 
+13    }, 
+14  ): string { 
+15    const [y, m, d] = iso.split('-').map(Number); 
+16    return new Intl.DateTimeFormat('uk-UA', options) 
+17      .format(new Date(y, m - 1, d)); 
+18  } 
+
+
+В.2 РОБОТА З КАЛЕНДАРНОЮ ДАТОЮ ПІСЛЯ РЕФАКТОРИНҐУ
+GitHub репозиторій: https://github.com/NureYaroshVladyslav/ark-pzpi-24-4-yarosh-vladyslav/blob/main/Pract2/pzpi-24-4-yarosh-vladyslav-pract2/code-examples-refactoring-methods.ts#L49-L110 
+1  class LocalCalendarDate { 
+2    private readonly year: number; 
+3    private readonly month: number; 
+4    private readonly day: number; 
+5 
+6    private constructor( 
+7      year: number, month: number, day: number, 
+8    ) { 
+9      this.year = year; 
+10      this.month = month; 
+11      this.day = day; 
+12    } 
+13 
+14    static fromISO(iso: string): LocalCalendarDate { 
+15      const [year, month, day] = iso.split('-').map(Number); 
+16      return new LocalCalendarDate(year, month, day); 
+17    } 
+18 
+19    private asDate(offset = 0): Date { 
+20      return new Date( 
+21        this.year, this.month - 1, this.day + offset, 
+22      ); 
+23    } 
+24 
+25    shiftedISO(days: number): string { 
+26      return todayISO(this.asDate(days)); 
+27    } 
+28
+29    format(options: Intl.DateTimeFormatOptions): string {
+30      return new Intl.DateTimeFormat('uk-UA', options)
+31        .format(this.asDate()); 
+32    } 
+33 
+34    weekdayIndex(): number { 
+35      return this.asDate().getDay(); 
+36    } 
+37  } 
+38 
+39  export function addDays(iso: string, count: number): string { 
+40    return LocalCalendarDate.fromISO(iso).shiftedISO(count); 
+41  } 
+42 
+43  export function formatDate( 
+44    iso: string, 
+45    options: Intl.DateTimeFormatOptions = { 
+46      day: 'numeric', month: 'long', year: 'numeric',
+47    }, 
+48  ): string { 
+49    return LocalCalendarDate.fromISO(iso).format(options); 
+50  } 
+
+
+В.3 ОБЧИСЛЕННЯ ПЕРІОДУ ЕКСПОРТУ ДО РЕФАКТОРИНҐУ
+GitHub репозиторій: https://github.com/NureYaroshVladyslav/ark-pzpi-24-4-yarosh-vladyslav/blob/main/Pract2/pzpi-24-4-yarosh-vladyslav-pract2/code-examples-refactoring-methods.ts#L112-L122 
+1  export type ExportRange = '7' | '30' | 'all'; 
+2  export type ExportPeriod = { 
+3    start: string | null; 
+4    end: string | null; 
+5  }; 
+6 
+7  export function getExportPeriodBefore( 
+8    range: ExportRange, end: string, 
+9  ): ExportPeriod { 
+10    const start = range === 'all' ? null 
+11      : addDaysBefore(end, range === '7' ? -6 : -29); 
+12    return {start, end: range === 'all' ? null : end}; 
+13  } 
+
+
+В.4 ОБЧИСЛЕННЯ ПЕРІОДУ ЕКСПОРТУ ПІСЛЯ ВІДОКРЕМЛЕННЯ
+GitHub репозиторій: https://github.com/NureYaroshVladyslav/ark-pzpi-24-4-yarosh-vladyslav/blob/main/Pract2/pzpi-24-4-yarosh-vladyslav-pract2/code-examples-refactoring-methods.ts#L124-L134 
+1  export function getExportPeriod( 
+2    range: ExportRange, end: string, 
+3  ): ExportPeriod { 
+4    if (range === 'all') { 
+5      return {start: null, end: null}; 
+6    } 
+7 
+8    const days = range === '7' ? 7 : 30; 
+9    return {start: addDays(end, 1 - days), end}; 
+10  } 
+
+
+В.5 ФОРМУВАННЯ CSV ТА JSON ДО РЕФАКТОРИНҐУ 
+GitHub репозиторій: https://github.com/NureYaroshVladyslav/ark-pzpi-24-4-yarosh-vladyslav/blob/main/Pract2/pzpi-24-4-yarosh-vladyslav-pract2/code-examples-refactoring-methods.ts#L136-L146 
+1  export function makeExportBefore( 
+2    format: 'csv' | 'json', entries: Entry[], 
+3    products: Product[],
+4  ): string { 
+5    if (format === 'json') { 
+6      return JSON.stringify({ 
+7        exportedAt: new Date().toISOString(), 
+8        source: 'SmartNutrition API', 
+9        entries, 
+10        products, 
+11      }, null, 2); 
+12    } 
+13 
+14    const csv = [ 
+15      'date,meal,product,grams,calories,protein,carbs,fat',
+16      ...entries.map(e => [ 
+17        e.date, e.meal, e.name, e.grams, 
+18        e.calories, e.protein, e.carbs, e.fat, 
+19      ].map(quoted).join(',')), 
+20    ].join('\r\n'); 
+21    return '\ufeff' + csv; 
+22  } 
+
+
+
+
+
+
+В.6 ФОРМУВАННЯ CSV ТА JSON ЗА ДОПОМОГОЮ СТРАТЕГІЙ
+GitHub репозиторій: https://github.com/NureYaroshVladyslav/ark-pzpi-24-4-yarosh-vladyslav/blob/main/Pract2/pzpi-24-4-yarosh-vladyslav-pract2/code-examples-refactoring-methods.ts#L148-L180 
+1  export type ExportFormat = 'csv' | 'json'; 
+2 
+3  type ExportStrategy = ( 
+4    entries: Entry[], products: Product[], 
+5  ) => string; 
+6 
+7  function serializeCsv(entries: Entry[]): string { 
+8    const header = 
+9      'date,meal,product,grams,calories,protein,carbs,fat'; 
+10    const rows = entries.map(entry => [ 
+11      entry.date, entry.meal, entry.name, entry.grams, 
+12      entry.calories, entry.protein, entry.carbs, entry.fat,
+13    ].map(quoted).join(',')); 
+14    return '\ufeff' + [header, ...rows].join('\r\n'); 
+15  } 
+16 
+17  function serializeJson( 
+18    entries: Entry[], products: Product[], 
+19  ): string { 
+20    return JSON.stringify({ 
+21      exportedAt: new Date().toISOString(), 
+22      source: 'SmartNutrition API', 
+23      entries, 
+24      products, 
+25    }, null, 2); 
+26  } 
+27 
+28  const exportStrategies: 
+29    Record<ExportFormat, ExportStrategy> = { 
+30      csv: serializeCsv, 
+31      json: serializeJson, 
+32    }; 
+33 
+34  export function makeExport( 
+35    format: ExportFormat, entries: Entry[], 
+36    products: Product[], 
+37  ): string { 
+38    return exportStrategies[format](entries, products); 
+39  }
